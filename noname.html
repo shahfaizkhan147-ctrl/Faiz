@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminosa Glass Studio - Custom Art & Services</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use a specific font and colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#4c51bf', // Indigo shade
+                        'secondary-light': '#e0f2f1', // Light minty tone
+                        'dark-bg': '#0f172a', // Slate 900
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensures smooth scrolling for navigation links */
+        html { scroll-behavior: smooth; }
+        /* Style for the unique glass effect background */
+        .glass-hero {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Loading spinner animation */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark-bg text-gray-100 font-sans">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-sm shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary-blue hover:text-white transition duration-300">LUMINOSA</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#portfolio" class="hover:text-primary-blue transition duration-300">Portfolio</a>
+                <a href="#services" class="hover:text-primary-blue transition duration-300">Services</a>
+                <a href="#contact" class="hover:text-primary-blue transition duration-300">Contact</a>
+                <a href="#dashboard" class="hover:text-red-400 transition duration-300 font-bold">Leads Dashboard</a>
+            </div>
+            <!-- Mobile Menu Button (Placeholder for JS toggle) -->
+            <button class="md:hidden text-gray-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Background Image Placeholder (Replace with high-res glass photo) -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x1080/000033/0099ff?text=Fluid+Glass+Artistry');"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto p-6 md:p-12 rounded-xl glass-hero shadow-2xl">
+            <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-4">
+                The Art of Light, Crafted in Glass.
+            </h1>
+            <p class="text-lg sm:text-xl text-secondary-light mb-8">
+                From bespoke architectural installations to signature fine art pieces, we transform light and material.
+            </p>
+            <a href="#contact" class="inline-block px-10 py-4 text-lg font-semibold text-white bg-primary-blue rounded-full shadow-lg hover:bg-indigo-600 transition duration-300 transform hover:scale-105">
+                Request a Custom Quote
+            </a>
+        </div>
+    </section>
+
+    <!-- Portfolio/Gallery Section -->
+    <section id="portfolio" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-5xl font-bold text-center mb-12 text-white">Our Signature Works</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Portfolio Item 1 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-300">
+                <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Stained+Glass+Panel" alt="Stained Glass Panel" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Architectural Stained Glass</h3>
+                    <p class="text-gray-400 text-sm">Large-scale custom panels for public and private spaces.</p>
+                </div>
+            </div>
+            <!-- Portfolio Item 2 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-300">
+                <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Blown+Vase+Sculpture" alt="Blown Glass Sculpture" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Blown Vessel Collection</h3>
+                    <p class="text-gray-400 text-sm">Unique, hand-blown sculptures and functional art pieces.</p>
+                </div>
+            </div>
+            <!-- Portfolio Item 3 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-300">
+                <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Glass+Repair+Service" alt="Modern Glass Installation" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Residential & Commercial Services</h3>
+                    <p class="text-gray-400 text-sm">Expert installation of custom shower enclosures and railings.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <a href="#contact" class="text-primary-blue hover:text-indigo-400 font-semibold text-lg border-b border-primary-blue pb-1 transition duration-300">
+                View Complete Gallery &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Services/Offerings Section -->
+    <section id="services" class="py-16 sm:py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-5xl font-bold text-center mb-12 text-white">How We Can Serve You</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="p-8 rounded-xl bg-dark-bg shadow-2xl border border-gray-700 hover:border-primary-blue transition duration-300">
+                    <h3 class="text-2xl font-bold mb-3 text-primary-blue">Fine Art Commissions</h3>
+                    <p class="text-gray-300 mb-4">Create a unique, investment-grade glass sculpture or wall installation designed specifically for your space and vision.</p>
+                    <a href="#contact" class="text-sm font-semibold text-secondary-light hover:text-white">Start Your Project &rarr;</a>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="p-8 rounded-xl bg-dark-bg shadow-2xl border border-gray-700 hover:border-primary-blue transition duration-300">
+                    <h3 class="text-2xl font-bold mb-3 text-primary-blue">Custom Installations</h3>
+                    <p class="text-gray-300 mb-4">We specialize in frameless shower doors, glass railings, and custom-cut mirrors, combining safety and elegance.</p>
+                    <a href="#contact" class="text-sm font-semibold text-secondary-light hover:text-white">Book an Installation &rarr;</a>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="p-8 rounded-xl bg-dark-bg shadow-2xl border border-gray-700 hover:border-primary-blue transition duration-300">
+                    <h3 class="text-2xl font-bold mb-3 text-primary-blue">Workshops & Education</h3>
+                    <p class="text-gray-300 mb-4">Join our studio for hands-on glassblowing workshops, lampworking classes, or online instruction packages.</p>
+                    <a href="#contact" class="text-sm font-semibold text-secondary-light hover:text-white">View Class Schedule &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-16 sm:py-24 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-5xl font-bold text-center mb-12 text-white">Let's Bring Your Vision to Light</h2>
+        <div class="p-8 rounded-xl bg-gray-800 shadow-2xl">
+            <form id="contactForm">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-primary-blue focus:border-primary-blue transition duration-200">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-primary-blue focus:border-primary-blue transition duration-200">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Project Details</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-primary-blue focus:border-primary-blue transition duration-200" placeholder="Tell us about your custom art, installation, or service needs..."></textarea>
+                </div>
+                <button type="submit" id="submitButton" class="w-full flex justify-center items-center px-6 py-3 text-lg font-semibold text-white bg-primary-blue rounded-lg shadow-xl hover:bg-indigo-600 transition duration-300 transform hover:scale-[1.01]">
+                    <span id="buttonText">Submit Inquiry</span>
+                    <div id="loadingSpinner" class="spinner ml-3 hidden"></div>
+                </button>
+                <div id="contactMessage" class="mt-4 text-center hidden p-3 rounded-lg text-sm"></div>
+            </form>
+            <div class="mt-8 text-xs text-gray-500 text-center">
+                <p>Studio Owner ID: <span id="ownerIdDisplay" class="font-mono text-primary-blue">Loading...</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leads Dashboard Section (Hidden until populated) -->
+    <section id="dashboard" class="py-16 sm:py-24 bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-5xl font-bold text-center mb-12 text-red-400">
+                <span id="dashboardTitle">Lead Management Dashboard (0 New Leads)</span>
+            </h2>
+            
+            <div id="leadsList" class="space-y-4">
+                <p id="loadingLeads" class="text-center text-gray-400">Connecting to database to fetch leads...</p>
+                <!-- Leads will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-gray-400">
+            <p>&copy; 2024 Luminosa Glass Studio. All rights reserved.</p>
+            <div class="mt-2 space-x-4">
+                <a href="#" class="hover:text-primary-blue transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-primary-blue transition duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, addDoc, collection, query, onSnapshot, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // --- FIREBASE SETUP AND INITIALIZATION ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let db;
+        let auth;
+        let isAuthReady = false;
+        let userId = null;
+
+        setLogLevel('debug');
+        
+        // DOM elements
+        const ownerIdDisplay = document.getElementById('ownerIdDisplay');
+        const leadsList = document.getElementById('leadsList');
+        const loadingLeads = document.getElementById('loadingLeads');
+        const dashboardTitle = document.getElementById('dashboardTitle');
+        const contactMessage = document.getElementById('contactMessage');
+        const submitButton = document.getElementById('submitButton');
+        const buttonText = document.getElementById('buttonText');
+        const spinner = document.getElementById('loadingSpinner');
+
+        async function initializeFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        ownerIdDisplay.textContent = userId;
+                        isAuthReady = true;
+                        console.log("Firebase Auth Ready. User ID:", userId);
+                        
+                        // START listening for leads once authenticated
+                        setupLeadsListener(); 
+
+                    } else {
+                        ownerIdDisplay.textContent = 'Error: Not Authenticated';
+                        isAuthReady = false;
+                        loadingLeads.textContent = "Authentication required to view dashboard.";
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization Error:", error);
+                ownerIdDisplay.textContent = `Init Error: ${error.code}`;
+            }
+        }
+
+        initializeFirebase();
+
+        // Function to render the leads from the database
+        function renderLeads(leads) {
+            leadsList.innerHTML = ''; // Clear existing list
+            
+            if (leads.length === 0) {
+                leadsList.innerHTML = '<p class="text-center text-gray-500 p-8 border border-gray-700 rounded-lg">No new inquiries yet. Your dashboard is ready!</p>';
+                dashboardTitle.textContent = 'Lead Management Dashboard (0 New Leads)';
+                return;
+            }
+
+            dashboardTitle.textContent = `Lead Management Dashboard (${leads.length} Total Leads)`;
+
+            leads.forEach(lead => {
+                const leadElement = document.createElement('div');
+                leadElement.className = 'p-6 rounded-xl bg-gray-800 shadow-lg border border-primary-blue/30';
+                
+                const date = lead.createdAt ? new Date(lead.createdAt.seconds * 1000).toLocaleString() : 'N/A';
+
+                leadElement.innerHTML = `
+                    <div class="flex justify-between items-start border-b border-gray-700 pb-2 mb-2">
+                        <h4 class="text-xl font-bold text-primary-blue">${lead.name}</h4>
+                        <span class="text-sm text-gray-400 font-mono">${date}</span>
+                    </div>
+                    <p class="text-gray-300 mb-2"><strong>Email:</strong> <a href="mailto:${lead.email}" class="text-secondary-light hover:text-white">${lead.email}</a></p>
+                    <p class="text-gray-300 mb-2"><strong>Status:</strong> <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-700 text-white">${lead.status}</span></p>
+                    <p class="text-gray-300 mt-4"><strong>Message:</strong></p>
+                    <p class="mt-1 p-3 bg-gray-700 rounded-lg whitespace-pre-wrap text-sm">${lead.message}</p>
+                `;
+                leadsList.appendChild(leadElement);
+            });
+        }
+
+        // Sets up the real-time listener for the Leads collection
+        function setupLeadsListener() {
+            if (!isAuthReady || !db) return;
+
+            const collectionPath = `artifacts/${appId}/public/data/leads`;
+            const leadsQuery = query(collection(db, collectionPath));
+
+            console.log("Attaching real-time listener to:", collectionPath);
+            
+            // onSnapshot provides real-time updates
+            onSnapshot(leadsQuery, (snapshot) => {
+                loadingLeads.classList.add('hidden');
+                const leads = [];
+                snapshot.forEach(doc => {
+                    leads.push({ id: doc.id, ...doc.data() });
+                });
+                // Sort leads by creation time (newest first)
+                leads.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                renderLeads(leads);
+            }, (error) => {
+                console.error("Error listening to leads:", error);
+                loadingLeads.textContent = `Error loading leads: ${error.message}`;
+            });
+        }
+
+        // --- FORM SUBMISSION HANDLER ---
+
+        function updateMessage(text, isError = false) {
+            contactMessage.textContent = text;
+            contactMessage.classList.remove('hidden', 'bg-green-900', 'text-green-300', 'bg-red-900', 'text-red-300');
+            if (isError) {
+                contactMessage.classList.add('bg-red-900', 'text-red-300');
+            } else {
+                contactMessage.classList.add('bg-green-900', 'text-green-300');
+            }
+        }
+
+        function setLoading(isLoading) {
+            submitButton.disabled = isLoading;
+            if (isLoading) {
+                buttonText.textContent = 'Sending...';
+                spinner.classList.remove('hidden');
+            } else {
+                buttonText.textContent = 'Submit Inquiry';
+                spinner.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!isAuthReady || !db || !userId) {
+                updateMessage("Database connection not ready. Please wait a moment and try again.", true);
+                return;
+            }
+
+            setLoading(true);
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+                createdAt: serverTimestamp(),
+                status: 'New Lead', // Default status for a new inquiry
+                source: 'website_contact_form'
+            };
+
+            try {
+                const collectionPath = `artifacts/${appId}/public/data/leads`;
+                const docRef = await addDoc(collection(db, collectionPath), formData);
+                
+                updateMessage(`Success! Inquiry submitted. We will contact you shortly.`);
+                
+                document.getElementById('contactForm').reset();
+
+            } catch (error) {
+                console.error("Error submitting lead to Firestore:", error);
+                updateMessage(`Submission Failed: ${error.message}. Please try again later.`, true);
+            } finally {
+                setLoading(false);
+                setTimeout(() => {
+                    contactMessage.classList.add('hidden');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
+
